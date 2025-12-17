@@ -7,7 +7,7 @@ public class FindNumbers {
 
     public int[] getAllNumbers(String text) {
         if (text.isEmpty()) {
-            throw new NumberFormatException("Empty string");
+            throw new NumberFormatException("Input string is empty. Expected text containing numbers.");
         }
 
         List<Integer> numbersList = new ArrayList<>();
