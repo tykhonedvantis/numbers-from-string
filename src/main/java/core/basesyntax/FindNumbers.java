@@ -1,41 +1,41 @@
 package core.basesyntax;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class FindNumbers {
 
     public int[] getAllNumbers(String text) {
-        if (text.isEmpty()) {
-            throw new NumberFormatException("Input string is empty. Expected text containing numbers.");
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException("Text must contain numbers.");
         }
 
-        List<Integer> numbersList = new ArrayList<>();
+        text = text.replaceAll("-+(?=\\d)", "-");
+        String[] parts = text.split("[^0-9-]+");
 
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
+        List<Integer> list = new ArrayList<>();
 
-            if (Character.isDigit(c)
-                    || (c == '-') && i + 1 < text.length()
-                    && Character.isDigit(text.charAt(i + 1))) {
-                int start = i;
-                if (c == '-') {
-                    i++;
+        for (String p : parts) {
+            if (p.isEmpty() || "-".equals(p)) continue;
+
+            if (p.indexOf('-', 1) >= 0) {
+                for (String s : p.split("(?=-)")) {
+                    if (!s.isEmpty() && !"-".equals(s)) {
+                        list.add(Integer.parseInt(s));
+                    }
                 }
-                while (i < text.length() && Character.isDigit(text.charAt(i))) {
-                    i++;
-                }
-
-                int number = Integer.parseInt(text.substring(start, i));
-                numbersList.add(number * 2);
+            } else {
+                list.add(Integer.parseInt(p));
             }
         }
 
-        int[] result = new int[numbersList.size()];
-        for (int i = 0; i < numbersList.size(); i++) {
-            result[i] = numbersList.get(i);
+        int[] result = new int[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            result[i] = list.get(i);
         }
 
+        Arrays.setAll(result, i -> result[i] * 2);
         return result;
     }
 }
